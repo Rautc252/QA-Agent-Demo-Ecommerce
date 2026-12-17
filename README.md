@@ -1,6 +1,6 @@
 # QA Agent Demo Ecommerce
 
-A small Node.js, Express, and JavaScript e-commerce API for demonstrating AI-powered QA test case generation. It includes runnable Jest and Supertest examples plus an explicit set of implemented behaviors and intentional requirement-to-implementation gaps.
+A small Node.js, Express, and JavaScript e-commerce demo for demonstrating AI-powered QA test case generation. It includes a responsive storefront, runnable Jest and Supertest examples, and an explicit set of implemented behaviors and intentional requirement-to-implementation gaps.
 
 > **Demo only:** use fictional data. Do not enter real customer information, passwords you use elsewhere, or payment details. No payment provider is connected.
 
@@ -17,7 +17,11 @@ pnpm test
 pnpm start
 ```
 
-The API listens on port `3000` by default. Set `PORT` to use another port. Visit `GET /health` for a simple health response.
+The storefront and API listen on port `3000` by default. Set `PORT` to use another port. Visit `http://localhost:3000` for the storefront and `GET /health` for a simple health response.
+
+## Storefront
+
+The storefront is served from `public/` by Express. It provides product search and category chips, a responsive product grid, account registration and login, an authenticated shopping bag, quantity controls, and address-validated demo checkout. Checkout supports only the API's simulated `demo_card` and `cash_on_delivery` options; it never collects card numbers or processes a real payment. The account token is kept in the browser session for the demo.
 
 ## Project structure
 
@@ -31,6 +35,10 @@ src/
   products/                 Fictional catalog, search, and product details
   cart/                     Authenticated cart actions and totals
   checkout/                 Address/payment validation and demo order placement
+public/
+  index.html                Storefront structure and accessible dialogs
+  styles.css                Responsive storefront styling
+  app.js                    Storefront behavior and API integration
 tests/                      Jest and Supertest API tests
 requirements/                Acceptance criteria and security requirements
 ```

@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('node:path');
 const authRoutes = require('./auth/routes');
 const productRoutes = require('./products/routes');
 const cartRoutes = require('./cart/routes');
@@ -14,6 +15,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/checkout', checkoutRoutes);
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use((req, res, next) => next(new HttpError(404, 'ROUTE_NOT_FOUND', 'Route was not found.')));
 

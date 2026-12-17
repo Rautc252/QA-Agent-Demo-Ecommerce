@@ -19,8 +19,9 @@ This file is the behavioral contract for the demo. Items marked **Implemented** 
 | --- | --- | --- |
 | PROD-01 | A visitor can list the available products and retrieve product details. | Implemented |
 | PROD-02 | Search is case-insensitive and matches product name, description, or category. | Implemented |
-| PROD-03 | Product listing supports category filters, sorting, and bounded pagination. | Intentional gap |
-| PROD-04 | Product details expose stock availability and backorder eligibility. | Intentional gap |
+| PROD-03 | A visitor can filter the loaded storefront catalog by category. | Implemented |
+| PROD-04 | Product listing API supports category filters, sorting, and bounded pagination. | Intentional gap |
+| PROD-05 | Product details expose stock availability and backorder eligibility. | Intentional gap |
 
 ## Cart
 

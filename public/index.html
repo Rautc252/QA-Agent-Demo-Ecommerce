@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="A friendly demo shop for useful everyday goods.">
+  <title>Common Goods — thoughtful things for every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Thoughtful little things, made for every day <span aria-hidden="true">✦</span> Demo shop · no real payments</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Common Goods home"><span class="brand-mark">c.</span><span>common goods</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#shop">Shop all</a><a href="#story">Our idea</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button account-trigger" id="accountButton" type="button" aria-label="Open account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.4-3.4 3-5.4 6.5-5.4s6.1 2 6.5 5.4"/></svg><span class="action-label">Account</span></button>
+      <button class="cart-trigger" id="cartButton" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="action-label">Bag</span><span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> GOOD THINGS, WELL CHOSEN</p><h1 id="heroTitle">Make room for<br><em>everyday lovely.</em></h1><p class="hero-description">Useful, joyful things that make the little routines feel a bit more special.</p><a class="button button-dark" href="#shop">Find your new favorite <span aria-hidden="true">↘</span></a><div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>✿</i><i>☺</i><i>✦</i></span><span>Small finds. Big daily joy.</span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-sun"></div><div class="hero-tape">A LITTLE EVERYDAY MAGIC</div><div class="hero-product hero-product-one">☕</div><div class="hero-product hero-product-two">🎒</div><div class="hero-product hero-product-three">🌿</div><div class="hero-sticker">GOOD<br>THINGS<br>INSIDE <span>✳</span></div><div class="hero-ground"></div></div>
+    </section>
+
+    <section class="shop-section" id="shop" aria-labelledby="shopTitle">
+      <div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2 id="shopTitle">Find your kind of useful.</h2></div><p class="section-aside">A little something for the bag, the home, and the outside days.</p></div>
+      <div class="shop-tools"><div class="category-list" id="categories" role="group" aria-label="Filter by category"><button class="category-chip active" type="button" data-category="all">Everything</button><button class="category-chip" type="button" data-category="bags">Carry</button><button class="category-chip" type="button" data-category="home">At home</button><button class="category-chip" type="button" data-category="outdoors">Outside</button></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search products</span><input id="searchInput" type="search" placeholder="Search the good stuff" autocomplete="off"><kbd>⌕</kbd></label></div>
+      <p class="results-label" id="resultsLabel" aria-live="polite">Finding lovely things…</p>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><span>☁</span><h3>No little treasures found</h3><p>Try another search and we’ll take another look.</p><button class="button button-outline" id="clearSearch" type="button">Clear search</button></div>
+    </section>
+
+    <section class="story-section" id="story"><div class="story-flower" aria-hidden="true">✳</div><div><p class="eyebrow">OUR LITTLE IDEA</p><h2>Less, but more<br><em>meaningful.</em></h2></div><p>Common Goods is a tiny demo shop with a simple point of view: good design can be practical, playful, and easy to live with. Pick a favorite, add it to your bag, and enjoy the little things.</p></section>
+    <section class="newsletter"><div><p class="eyebrow">A NOTE FROM US</p><h2>Good things, occasionally.</h2><p>Our demo newsletter is just a friendly sign-off. No forms, no spam, no real data collected.</p></div><span class="newsletter-flower" aria-hidden="true">✿</span></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">c.</span><span>common goods</span></a><span>Made for the everyday, for demo purposes.</span><a href="#top">Back to top ↑</a></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR GOOD FINDS</p><h2 id="cartTitle">Your bag <span id="drawerItemCount">(0)</span></h2></div><button class="close-button" id="closeCart" type="button" aria-label="Close bag">×</button></div>
+    <div class="cart-content" id="cartContent"></div>
+    <div class="cart-footer" id="cartFooter"><div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div><p>Shipping and taxes are simulated in this demo.</p><button class="button button-dark checkout-trigger" id="checkoutButton" type="button">Continue to checkout <span>→</span></button></div>
+  </aside>
+
+  <dialog class="modal" id="accountDialog" aria-labelledby="accountTitle"><button class="close-button modal-close" data-close="accountDialog" type="button" aria-label="Close account dialog">×</button><div class="modal-symbol">☺</div><p class="eyebrow">WELCOME TO THE GOOD SIDE</p><h2 id="accountTitle">A little account of your own.</h2><div class="auth-tabs" role="tablist"><button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Sign in</button><button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Create account</button></div><form id="authForm" novalidate><label class="field hidden" id="nameField">Your name<input name="name" autocomplete="name" maxlength="80"></label><label class="field">Email address<input name="email" type="email" autocomplete="email" required></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label><p class="form-hint">Use fictional details for this demo. Passwords are hashed by the API.</p><p class="form-error" id="authError" role="alert"></p><button class="button button-dark full-button" id="authSubmit" type="submit">Sign in <span>→</span></button></form><div class="signed-in hidden" id="signedInPanel"><div class="signed-in-icon">✓</div><h3>You’re signed in.</h3><p>Your bag is ready when you are.</p><button class="button button-outline full-button" id="logoutButton" type="button">Sign out</button></div></dialog>
+
+  <dialog class="modal checkout-modal" id="checkoutDialog" aria-labelledby="checkoutTitle"><button class="close-button modal-close" data-close="checkoutDialog" type="button" aria-label="Close checkout">×</button><div class="modal-symbol">✿</div><p class="eyebrow">THE FINAL LITTLE STEP</p><h2 id="checkoutTitle">Where should we send the good stuff?</h2><form id="checkoutForm" novalidate><div class="field-row"><label class="field">Full name<input name="fullName" autocomplete="name" maxlength="100" required></label><label class="field">Country code<input name="countryCode" value="US" maxlength="2" autocapitalize="characters" required></label></div><label class="field">Street address<input name="line1" autocomplete="street-address" maxlength="120" required></label><div class="field-row"><label class="field">City<input name="city" autocomplete="address-level2" maxlength="80" required></label><label class="field">Postal code<input name="postalCode" autocomplete="postal-code" maxlength="16" required></label></div><label class="field">Demo payment method<select name="paymentMethod"><option value="demo_card">Demo card (simulated)</option><option value="cash_on_delivery">Cash on delivery</option></select></label><p class="form-hint">No card numbers or payment credentials are collected.</p><p class="form-error" id="checkoutError" role="alert"></p><button class="button button-dark full-button" type="submit">Place demo order <span>→</span></button></form></dialog>
+  <dialog class="modal order-modal" id="orderDialog" aria-labelledby="orderTitle"><button class="close-button modal-close" data-close="orderDialog" type="button" aria-label="Close confirmation">×</button><div class="success-mark">✓</div><p class="eyebrow">THAT’S A WRAP</p><h2 id="orderTitle">Your demo order is in.</h2><p id="orderMessage">Thanks for giving the little things a try.</p><button class="button button-dark full-button" data-close="orderDialog" type="button">Back to the good stuff</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
